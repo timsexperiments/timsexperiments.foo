@@ -11,7 +11,7 @@ import { default as targetBlankPlugin } from './src/plugins/rehype/target-blank'
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://example.com',
+  site: 'https://timsexperiments.foo',
   markdown: {
     rehypePlugins: [
       copyCodePlugin,
@@ -26,7 +26,10 @@ export default defineConfig({
   },
   integrations: [
     mdx(),
-    sitemap(),
+    sitemap({
+      // Direct-link-only pages stay out of the sitemap.
+      filter: (page) => new URL(page).pathname.replace(/\/$/, '') !== '/fixes',
+    }),
     react(),
     // @ts-ignore
     tailwind({

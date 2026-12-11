@@ -1,0 +1,164 @@
+---
+import BaseHead from '@/components/BaseHead.astro';
+import Footer from '@/components/Footer.astro';
+import Header from '@/components/Header.astro';
+import { FIXES_EMAIL, SITE_TITLE } from '@/consts';
+
+const title = 'Website fixes, $50 flat | TimsExperiments';
+const description =
+  "Something on your site is broken. We fix it for a flat $50, and you pay after you've checked it works.";
+
+const mailto = (subject: string) =>
+  `mailto:${FIXES_EMAIL}?subject=${encodeURIComponent(subject)}`;
+
+const fixes = [
+  'Links and buttons that lead to "page not found"',
+  'Contact and booking forms that never reach your inbox',
+  '"Not secure" warnings and expired certificates',
+  'Pages that break or shrink on phones',
+  'Pages that take too long to load',
+];
+
+const steps = [
+  {
+    title: "You tell us what's wrong.",
+    detail: 'Or we already wrote to you about it.',
+  },
+  {
+    title: 'We confirm the cause and the price.',
+    detail:
+      'If it needs more than a $50 fix, we give you a price first and only go ahead if you say yes.',
+  },
+  {
+    title: 'We fix it.',
+    detail: 'Usually the same day we get access.',
+  },
+  {
+    title: 'You check it yourself.',
+    detail: "If it isn't fixed, you owe nothing.",
+  },
+  {
+    title: 'You pay by Zelle.',
+    detail: "Once, after you're happy.",
+  },
+];
+---
+
+<!doctype html>
+<html class="dark" lang="en">
+  <head>
+    <BaseHead title={title} description={description} noindex />
+    <!-- Urbanist font. -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Urbanist:wght@100;200;300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-rhino-50 text-rhino-950 dark:bg-rhino-950 dark:text-rhino-50">
+    <div class="flex min-h-dvh flex-col justify-between">
+      <div>
+        <header
+          class="w-full border-b border-rhino-200 bg-inherit px-2 py-2 dark:border-rhino-800 sm:px-4 md:px-8 lg:px-12 xl:px-16">
+          <Header title={SITE_TITLE} />
+        </header>
+        <main class="mx-auto w-full max-w-2xl px-4 pb-16 pt-12 sm:px-6">
+          <h1
+            class="font-display text-5xl font-extrabold leading-none tracking-tight sm:text-6xl">
+            Website fixes.<br />
+            <span class="text-primary-600 dark:text-primary-400">$50 flat.</span
+            >
+          </h1>
+          <p class="mt-5 text-lg text-rhino-600 dark:text-rhino-400 sm:text-xl">
+            Something on your site is broken. We fix it, you check it, and then
+            you pay.
+          </p>
+          <a
+            href={mailto('Website fix')}
+            class="mt-7 inline-block break-all rounded-md bg-primary-400 px-5 py-3 font-semibold text-rhino-950 no-underline transition-colors hover:bg-primary-300">
+            Email {FIXES_EMAIL}
+          </a>
+          <p class="mt-3 text-sm text-rhino-600 dark:text-rhino-400">
+            Send your web address and what's wrong. We reply within a day or
+            two.
+          </p>
+
+          <section class="mt-16">
+            <h2 class="font-display text-2xl font-bold">What we fix</h2>
+            <ul
+              class="mt-4 divide-y divide-rhino-200 border-y border-rhino-200 dark:divide-rhino-800 dark:border-rhino-800">
+              {
+                fixes.map((fix) => (
+                  <li class="flex items-baseline gap-3 py-4">
+                    <span class="h-1.5 w-1.5 shrink-0 -translate-y-0.5 rounded-full bg-primary-500" />
+                    <span>{fix}</span>
+                  </li>
+                ))
+              }
+            </ul>
+          </section>
+
+          <section class="mt-16">
+            <h2 class="font-display text-2xl font-bold">How it works</h2>
+            <ol class="mt-5 space-y-5">
+              {
+                steps.map((step, index) => (
+                  <li class="flex gap-3">
+                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-rhino-300 text-sm font-semibold text-primary-700 dark:border-rhino-800 dark:text-primary-400">
+                      {index + 1}
+                    </span>
+                    <div>
+                      <p class="font-semibold">{step.title}</p>
+                      <p class="text-rhino-600 dark:text-rhino-400">
+                        {step.detail}
+                      </p>
+                    </div>
+                  </li>
+                ))
+              }
+            </ol>
+          </section>
+
+          <section class="mt-16">
+            <h2 class="font-display text-2xl font-bold">Who does the work</h2>
+            <div class="mt-4 space-y-3">
+              <p>
+                TimsExperiments is a small shop in Texas run by Tim, a software
+                engineer.
+              </p>
+              <p>
+                The fixes are made by an AI coding agent (Claude) and tested
+                before they reach you. If you'd like to talk to a person first,
+                Tim will get on a call.
+              </p>
+              <p class="text-rhino-600 dark:text-rhino-400">
+                We don't do redesigns or ongoing contracts here. One problem,
+                one price.
+              </p>
+            </div>
+          </section>
+
+          <section
+            class="mt-16 rounded-xl border border-rhino-200 bg-rhino-100 p-5 dark:border-rhino-800 dark:bg-rhino-900 sm:p-6">
+            <h2 class="font-display text-xl font-bold">Need something else?</h2>
+            <p class="mt-3">
+              If it's bigger than a fix, or it isn't on the list, tell us what
+              you need. We'll reply with whether we can do it and what it would
+              cost.
+            </p>
+            <p class="mt-3">
+              <a
+                href={mailto('Something else')}
+                class="break-all text-primary-700 underline underline-offset-4 hover:text-primary-800 dark:text-primary-400 dark:hover:text-primary-300">
+                {FIXES_EMAIL}
+              </a>
+            </p>
+          </section>
+        </main>
+      </div>
+      <footer
+        class="w-full border-t border-rhino-200 bg-inherit px-2 py-4 dark:border-rhino-800 sm:px-4 md:px-8 lg:px-12 xl:px-16">
+        <Footer />
+      </footer>
+    </div>
+  </body>
+</html>
